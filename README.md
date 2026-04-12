@@ -2,6 +2,9 @@
 # AI-Catchup-App
 AI Catch-Up — Personalized AI intelligence briefings for tech professionals. LLM-curated daily summaries from ArXiv, Hacker News, and YouTube that cut 30–60 min of manual scanning, with gamified "AI Fitness" tracking to measure your knowledge growth.
 =======
+
+<img width="620" height="781" alt="image" src="https://github.com/user-attachments/assets/9a3aabb3-aa77-498d-9843-663c501c2900" />
+
 # Github-bmad
 
 This workspace is set up to try using GitHub Copilot with the BMAD Method.
