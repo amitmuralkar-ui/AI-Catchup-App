@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Catch-Up · Minimalist UX Prototype V2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ─── Design Tokens ─── */
+    :root {
+      --bg:           #FAFAF9;
+      --surface:      #FFFFFF;
+      --border:       #E8E5E0;
+      --border-strong:#C8C4BE;
+
+      --text-1:       #1A1917;
+      --text-2:       #6B6762;
+      --text-3:       #A09C98;
+
+      --accent:       #1D6AFF;
+      --accent-light: #EEF3FF;
+      --accent-dark:  #1452CC;
+
+      --success:      #16A34A;
+      --warning:      #D97706;
+      --destructive:  #DC2626;
+
+      --radius-sm:    6px;
+      --radius-md:    10px;
+      --radius-lg:    14px;
+
+      --font: 'Inter', -apple-system, sans-serif;
+    }
+
+    /* ─── Layout shell ─── */
+    body {
+      font-family: var(--font);
+      background: #D1CBC3;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 16px 64px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* Phone frame */
+    .phone {
+      width: 375px;
+      min-height: 720px;
+      background: var(--bg);
+      border-radius: 40px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.28), 0 0 0 1px rgba(0,0,0,0.08);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Screen label above each phone */
+    .screen-label {
+      width: 375px;
+      text-align: center;
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 10px;
+    }
+
+    /* ─── Typography helpers ─── */
+    .t-display  { font-size: 26px; font-weight: 700; line-height: 1.2;  color: var(--text-1); }
+    .t-title    { font-size: 18px; font-weight: 600; line-height: 1.3;  color: var(--text-1); }
+    .t-body     { font-size: 15px; font-weight: 400; line-height: 1.6;  color: var(--text-1); }
+    .t-label    { font-size: 12px; font-weight: 500; line-height: 1.4;  color: var(--text-2); }
+    .t-micro    { font-size: 11px; font-weight: 400; line-height: 1.4;  color: var(--text-3); }
+    .t-muted    { color: var(--text-2); }
+    .t-accent   { color: var(--accent); }
+    .t-success  { color: var(--success); }
+    .t-warning  { color: var(--warning); }
+
+    /* ─── Divider ─── */
+    .divider { height: 1px; background: var(--border); margin: 0; }
+
+    /* ─── Screen wrapper ─── */
+    .screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* ─── Scrollable area ─── */
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 20px 16px;
+      scrollbar-width: none;
+    }
+    .scroll-area::-webkit-scrollbar { display: none; }
+
+    /* ─── Header ─── */
+    .screen-header {
+      padding: 52px 20px 16px;
+      background: var(--bg);
+    }
+
+    /* ─── Content card ─── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 120ms ease;
+    }
+    .card:hover { border-color: var(--border-strong); }
+    .card.read  { opacity: 0.6; }
+    .card-meta  { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .card-title { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--text-1); margin-bottom: 6px; }
+    .card-summary { font-size: 13px; color: var(--text-2); line-height: 1.55; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; }
+
+    /* ─── Category pills ─── */
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 12px 20px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 120ms ease;
+      flex-shrink: 0;
+    }
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* ─── Bottom nav ─── */
+    .bottom-nav {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 10px 8px 22px;
+      flex-shrink: 0;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .nav-icon {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-item .t-micro { font-size: 10px; font-weight: 500; }
+    .nav-item.active .nav-icon svg { stroke: var(--accent); }
+    .nav-item.active .t-micro { color: var(--accent); }
+    .nav-item .nav-icon svg { stroke: var(--text-3); }
+
+    /* ─── Onboarding ─── */
+    .onboarding-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 56px 20px 32px;
+      background: var(--bg);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .step-dots { display: flex; gap: 6px; margin-bottom: 32px; }
+    .step-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      transition: background 200ms;
+    }
+    .step-dot.active { background: var(--accent); width: 18px; border-radius: 3px; }
+
+    .option-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 120ms, background 120ms;
+    }
+    .option-card:hover { border-color: var(--border-strong); }
+    .option-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+    .option-radio {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 120ms;
+    }
+    .option-card.selected .option-radio {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    .option-radio::after {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: white;
+      display: none;
+    }
+    .option-card.selected .option-radio::after { display: block; }
+    .option-checkbox {
+      width: 18px; height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 120ms;
+    }
+    .option-card.selected .option-checkbox {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    .option-checkbox svg { display: none; }
+    .option-card.selected .option-checkbox svg { display: block; }
+
+    /* ─── Primary button ─── */
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background 120ms;
+      margin-top: 20px;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-primary:disabled { background: var(--border-strong); cursor: not-allowed; }
+
+    /* ─── Ghost button ─── */
+    .btn-ghost {
+      padding: 10px 20px;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: border-color 120ms, color 120ms;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); color: var(--text-1); }
+
+    /* ─── Stats bars ─── */
+    .stat-bar-wrap { margin-bottom: 14px; }
+    .stat-bar-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .bar-track {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+      transition: width 600ms ease;
+    }
+    .bar-fill.warning { background: var(--warning); }
+
+    /* ─── Metric rows ─── */
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .metric-row:last-child { border-bottom: none; }
+
+    /* ─── Section header ─── */
+    .section-header {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 12px;
+      margin-top: 24px;
+    }
+    .section-header:first-child { margin-top: 0; }
+
+    /* ─── Big score ─── */
+    .score-block {
+      text-align: center;
+      padding: 24px 0 20px;
+    }
+    .score-number {
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--text-1);
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    .score-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-top: 6px;
+    }
+    .score-trend {
+      font-size: 13px;
+      color: var(--success);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* ─── Challenge row ─── */
+    .challenge-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .challenge-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+    .challenge-progress { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 12px; }
+
+    /* ─── Detail screen ─── */
+    .detail-back {
+      display: flex; align-items: center; gap: 8px;
+      padding: 52px 20px 16px;
+      cursor: pointer;
+    }
+    .detail-content { padding: 0 20px 32px; flex: 1; overflow-y: auto; scrollbar-width: none; }
+    .detail-content::-webkit-scrollbar { display: none; }
+    .detail-actions { display: flex; gap: 10px; margin-top: 24px; }
+
+    /* ─── Leaderboard ─── */
+    .lb-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .lb-row:last-child { border-bottom: none; }
+    .lb-rank {
+      width: 28px; font-size: 13px; font-weight: 600; color: var(--text-3);
+      text-align: right; flex-shrink: 0;
+    }
+    .lb-name { flex: 1; font-size: 14px; font-weight: 500; color: var(--text-1); }
+    .lb-pts { font-size: 13px; font-weight: 600; color: var(--text-2); }
+    .lb-row.you { background: var(--accent-light); border-radius: var(--radius-sm); padding: 12px 10px; margin: 0 -10px; }
+    .lb-row.you .lb-name { color: var(--accent); }
+    .lb-row.you .lb-pts { color: var(--accent); }
+    .lb-row.you .lb-rank { color: var(--accent); }
+    .lb-gap { border-top: 1px dashed var(--border-strong); margin: 6px 0; }
+
+    /* ─── Toggle ─── */
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--border); }
+    .toggle {
+      width: 40px; height: 22px; border-radius: 11px;
+      background: var(--success); cursor: pointer;
+      position: relative; transition: background 200ms;
+      flex-shrink: 0;
+    }
+    .toggle.off { background: var(--border-strong); }
+    .toggle::after {
+      content: ''; position: absolute;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: white; top: 3px; left: 20px;
+      transition: left 200ms;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .toggle.off::after { left: 4px; }
+
+    /* ─── Text input ─── */
+    .text-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: var(--font);
+      font-size: 15px;
+      color: var(--text-1);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 120ms;
+    }
+    .text-input:focus { border-color: var(--accent); }
+
+    /* ─── SVG Icons ─── */
+    svg { fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ─── Key takeaways ─── */
+    .takeaways {
+      background: var(--accent-light);
+      border: 1px solid rgba(29,106,255,0.15);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-top: 16px;
+    }
+    .takeaways ul { padding-left: 16px; margin-top: 6px; }
+    .takeaways li { font-size: 13px; color: var(--text-1); margin-bottom: 4px; line-height: 1.5; }
+
+    /* ─── Saved screen remove btn ─── */
+    .remove-btn { color: var(--text-3); cursor: pointer; padding: 2px; }
+    .remove-btn:hover { color: var(--destructive); }
+
+    /* ─── User rank highlight ─── */
+    .your-rank-block {
+      background: var(--accent-light);
+      border: 1px solid rgba(29,106,255,0.2);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    /* ─── Page header (back nav) ─── */
+    .page-header {
+      padding: 52px 20px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Responsive: stack on small screens */
+    @media (max-width: 480px) {
+      body { padding: 20px 0; gap: 40px; }
+      .phone { border-radius: 0; width: 100%; }
+      .screen-label { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     SCREEN 1 — Onboarding (Interests)
+     ════════════════════════════════════ -->
+<div>
+  <div class="screen-label">1 — Onboarding</div>
+  <div class="phone">
+    <div class="onboarding-screen">
+      <div class="step-dots">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+      </div>
+
+      <p class="t-display" style="margin-bottom: 8px;">What kind of AI<br>coverage matters to you?</p>
+      <p class="t-label t-muted" style="margin-bottom: 24px;">Select all that apply — you can change this anytime.</p>
+
+      <div class="option-card selected">
+        <div class="option-checkbox">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="white" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2"/></svg>
+        </div>
+        <div>
+          <div class="t-body" style="font-weight:500;">Core AI &amp; Models</div>
+          <div class="t-micro">Architectures, benchmarks, model releases</div>
+        </div>
+      </div>
+
+      <div class="option-card">
+        <div class="option-checkbox">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="white" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2"/></svg>
+        </div>
+        <div>
+          <div class="t-body" style="font-weight:500;">Industry Applications</div>
+          <div class="t-micro">Healthcare, finance, transportation and more</div>
+        </div>
+      </div>
+
+      <div class="option-card selected">
+        <div class="option-checkbox">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="white" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2"/></svg>
+        </div>
+        <div>
+          <div class="t-body" style="font-weight:500;">Business &amp; Productivity</div>
+          <div class="t-micro">Enterprise tools, workflow automation</div>
+        </div>
+      </div>
+
+      <div class="option-card">
+        <div class="option-checkbox">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="white" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2"/></svg>
+        </div>
+        <div>
+          <div class="t-body" style="font-weight:500;">Creative &amp; Media</div>
+          <div class="t-micro">Art, content creation, entertainment</div>
+        </div>
+      </div>
+
+      <div class="option-card selected">
+        <div class="option-checkbox">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="white" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2"/></svg>
+        </div>
+        <div>
+          <div class="t-body" style="font-weight:500;">Research &amp; Science</div>
+          <div class="t-micro">Academic papers, scientific breakthroughs</div>
+        </div>
+      </div>
+
+      <div class="option-card">
+        <div class="option-checkbox">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="white" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2"/></svg>
+        </div>
+        <div>
+          <div class="t-body" style="font-weight:500;">Ethics &amp; Policy</div>
+          <div class="t-micro">Regulation, safety, societal impact</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="margin-top: auto;">Continue</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 2 — Onboarding (Expertise)
+     ════════════════════════════════════ -->
+<div>
+  <div class="screen-label">2 — Expertise Level</div>
+  <div class="phone">
+    <div class="onboarding-screen">
+      <div class="step-dots">
+        <div class="step-dot"></div>
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+      </div>
+
+      <p class="t-display" style="margin-bottom: 8px;">How deep do you<br>want to go?</p>
+      <p class="t-label t-muted" style="margin-bottom: 24px;">We tailor the summary depth to your level.</p>
+
+      <div class="option-card">
+        <div class="option-radio"></div>
+        <div>
+          <div class="t-body" style="font-weight:500;">Give me the highlights</div>
+          <div class="t-micro">Plain English, key point only</div>
+        </div>
+      </div>
+
+      <div class="option-card selected">
+        <div class="option-radio"></div>
+        <div>
+          <div class="t-body" style="font-weight:500;">Balanced depth</div>
+          <div class="t-micro">Context + key details, no jargon</div>
+        </div>
+      </div>
+
+      <div class="option-card">
+        <div class="option-radio"></div>
+        <div>
+          <div class="t-body" style="font-weight:500;">Full technical detail</div>
+          <div class="t-micro">Architecture, benchmarks, methodology</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="margin-top: auto;">Continue</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 3 — Home Feed
+     ════════════════════════════════════ -->
+<div>
+  <div class="screen-label">3 — Home / Today</div>
+  <div class="phone">
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header" style="padding-bottom: 8px;">
+        <p class="t-display">Good morning, Amitm.</p>
+        <p class="t-label t-muted" style="margin-top: 4px;">April 4 &nbsp;·&nbsp; 8 items today</p>
+      </div>
+
+      <!-- Category pills -->
+      <div class="divider"></div>
+      <div class="pill-row">
+        <div class="pill active">All</div>
+        <div class="pill">Core AI</div>
+        <div class="pill">Industry</div>
+        <div class="pill">Business</div>
+        <div class="pill">Research</div>
+        <div class="pill">Creative</div>
+        <div class="pill">Ethics</div>
+      </div>
+      <div class="divider"></div>
+
+      <!-- Feed -->
+      <div class="scroll-area">
+
+        <div class="card">
+          <div class="card-meta">
+            <span class="t-micro">Core AI &nbsp;·&nbsp; 4 min read</span>
+          </div>
+          <div class="card-title">GPT-5 Released with Extended Context Window and Improved Reasoning</div>
+          <div class="card-summary">OpenAI has quietly released GPT-5 with a dramatically expanded 256K context window, outperforming GPT-4 on most major benchmarks.</div>
+          <div class="card-footer">
+            <span class="t-micro">Hacker News</span>
+          </div>
+        </div>
+
+        <div class="card read">
+          <div class="card-meta">
+            <span class="t-micro">Research &nbsp;·&nbsp; 6 min read</span>
+            <span class="t-micro t-success" style="font-weight:600;">&#10003; Read</span>
+          </div>
+          <div class="card-title">Stanford Introduces New Benchmark for Multi-Step Reasoning</div>
+          <div class="card-summary">A team at Stanford has published STORM-bench, a rigorous evaluation suite revealing significant gaps between frontier model claims and actual reasoning ability.</div>
+          <div class="card-footer">
+            <span class="t-micro">ArXiv</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-meta">
+            <span class="t-micro">Business &nbsp;·&nbsp; 3 min read</span>
+          </div>
+          <div class="card-title">Notion AI Rolls Out Cross-Workspace Synthesis for Enterprise</div>
+          <div class="card-summary">Notion's new enterprise AI layer can now synthesize information across multiple workspaces, promising to cut meeting prep time by 40%.</div>
+          <div class="card-footer">
+            <span class="t-micro">TechCrunch</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-meta">
+            <span class="t-micro">Core AI &nbsp;·&nbsp; 8 min read</span>
+          </div>
+          <div class="card-title">Google DeepMind's AlphaFold 3 Now Predicts RNA and DNA Structures</div>
+          <div class="card-summary">The latest AlphaFold update extends beyond proteins to nucleic acids, opening new possibilities for drug discovery and gene therapy research.</div>
+          <div class="card-footer">
+            <span class="t-micro">MIT Technology Review</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-meta">
+            <span class="t-micro">Research &nbsp;·&nbsp; 5 min read</span>
+          </div>
+          <div class="card-title">New Study: Chain-of-Thought Prompting Reduces Hallucination by 31%</div>
+          <div class="card-summary">Researchers at UC Berkeley have quantified the hallucination reduction from structured prompting strategies across 12 model families.</div>
+          <div class="card-footer">
+            <span class="t-micro">ArXiv</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom nav -->
+      <div class="bottom-nav">
+        <div class="nav-item active">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span class="t-micro">Today</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          </div>
+          <span class="t-micro">Leaderboard</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <span class="t-micro">Stats</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="t-micro">Saved</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <span class="t-micro">You</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 4 — Article Detail
+     ════════════════════════════════════ -->
+<div>
+  <div class="screen-label">4 — Article Detail</div>
+  <div class="phone">
+    <div class="screen">
+      <div class="detail-back">
+        <svg width="18" height="18" viewBox="0 0 24 24" stroke="var(--text-2)"><polyline points="15 18 9 12 15 6"/></svg>
+        <span class="t-label t-muted">Core AI</span>
+      </div>
+      <div class="divider"></div>
+
+      <div class="detail-content">
+        <div style="margin-top: 20px;">
+          <p class="t-display" style="font-size:22px; margin-bottom: 10px;">GPT-5 Released with Extended Context Window and Improved Reasoning</p>
+          <p class="t-micro" style="margin-bottom: 20px;">Hacker News &nbsp;·&nbsp; Apr 4, 2026 &nbsp;·&nbsp; 4 min read</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="t-body" style="margin-top: 18px; color: var(--text-2); line-height: 1.7;">
+          OpenAI has quietly released GPT-5 with a dramatically expanded 256K context window, outperforming GPT-4 on most major benchmarks including MMLU, HumanEval, and GSM8K.
+        </p>
+        <p class="t-body" style="margin-top: 14px; color: var(--text-2); line-height: 1.7;">
+          The model is available in the API immediately and rolling out to ChatGPT Plus subscribers over the next two weeks. Pricing remains competitive with GPT-4 Turbo.
+        </p>
+
+        <div class="takeaways">
+          <p class="t-label" style="font-weight:600; color: var(--accent);">Key Takeaways</p>
+          <ul>
+            <li>Context window: 256K tokens (up from 128K)</li>
+            <li>Speed: approximately 2× faster than GPT-4 Turbo</li>
+            <li>Pricing: comparable to GPT-4 Turbo</li>
+            <li>Available via API now; ChatGPT rollout in 2 weeks</li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <a class="t-label t-accent" href="#" style="text-decoration:none; font-weight:600;">Read full article ↗</a>
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn-ghost" style="flex:1;">
+            Bookmark
+          </button>
+          <button class="btn-ghost" style="flex:1;">
+            Share
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 5 — Stats / Fitness
+     ════════════════════════════════════ -->
+<div>
+  <div class="screen-label">5 — Stats</div>
+  <div class="phone">
+    <div class="screen">
+      <div class="screen-header" style="padding-bottom: 12px;">
+        <p class="t-display">Your AI Fitness</p>
+        <p class="t-label t-muted" style="margin-top: 4px;">Week of April 1–7</p>
+      </div>
+      <div class="divider"></div>
+
+      <div class="scroll-area">
+        <!-- Score -->
+        <div class="score-block">
+          <div class="score-number">724</div>
+          <div class="score-label">Fitness Score</div>
+          <div class="score-trend">&#8593; 12 pts from last week</div>
+        </div>
+        <div class="divider"></div>
+
+        <!-- This week metrics -->
+        <div class="section-header">This Week</div>
+        <div class="metric-row">
+          <span class="t-body">Articles read</span>
+          <span class="t-label" style="font-weight:600;">12 / 14</span>
+        </div>
+        <div class="metric-row">
+          <span class="t-body">Videos watched</span>
+          <span class="t-label" style="font-weight:600;">2 / 2 &nbsp;<span class="t-success">&#10003;</span></span>
+        </div>
+        <div class="metric-row">
+          <span class="t-body">Streak</span>
+          <span class="t-label" style="font-weight:600;">5 days</span>
+        </div>
+
+        <!-- Coverage by topic -->
+        <div class="section-header">Coverage by Topic</div>
+
+        <div class="stat-bar-wrap">
+          <div class="stat-bar-header">
+            <span class="t-label">Core AI</span>
+            <span class="t-label" style="font-weight:600;">78%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:78%;"></div></div>
+        </div>
+
+        <div class="stat-bar-wrap">
+          <div class="stat-bar-header">
+            <span class="t-label">Research</span>
+            <span class="t-label" style="font-weight:600;">60%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:60%;"></div></div>
+        </div>
+
+        <div class="stat-bar-wrap">
+          <div class="stat-bar-header">
+            <span class="t-label">Business</span>
+            <span class="t-label" style="font-weight:600;">40%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:40%;"></div></div>
+        </div>
+
+        <div class="stat-bar-wrap">
+          <div class="stat-bar-header">
+            <span class="t-label t-warning">Industry</span>
+            <span class="t-label t-warning" style="font-weight:600;">22%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill warning" style="width:22%;"></div></div>
+        </div>
+        <p class="t-label t-warning" style="margin-top: -4px; margin-bottom: 16px;">Industry is cooling — tap to catch up.</p>
+
+        <!-- Challenges -->
+        <div class="section-header">Challenges</div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <div>
+              <div class="t-label" style="font-weight:600; color: var(--text-1);">The Generalist</div>
+              <div class="t-micro" style="margin-top:2px;">Read from 4 different categories this week</div>
+            </div>
+            <span class="t-label">3 / 4</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%;"></div></div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <div>
+              <div class="t-label" style="font-weight:600; color: var(--text-1);">Deep Diver</div>
+              <div class="t-micro" style="margin-top:2px;">Read 5 articles in your primary interest</div>
+            </div>
+            <span class="t-label t-success" style="font-weight:700;">5 / 5 &#10003;</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background: var(--success);"></div></div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <div>
+              <div class="t-label" style="font-weight:600; color: var(--text-1);">Video Learner</div>
+              <div class="t-micro" style="margin-top:2px;">Watch 2 YouTube videos</div>
+            </div>
+            <span class="t-label">2 / 2 &nbsp;<span class="t-success">&#10003;</span></span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background: var(--success);"></div></div>
+        </div>
+
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <span class="t-micro">Today</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+          <span class="t-micro">Leaderboard</span>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <span class="t-micro">Stats</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="t-micro">Saved</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <span class="t-micro">You</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 6 — Leaderboard
+     ════════════════════════════════════ -->
+<div>
+  <div class="screen-label">6 — Leaderboard</div>
+  <div class="phone">
+    <div class="screen">
+      <div class="screen-header" style="padding-bottom: 12px;">
+        <p class="t-display">Leaderboard</p>
+        <p class="t-label t-muted" style="margin-top: 4px;">This week &nbsp;·&nbsp; 847 readers</p>
+      </div>
+      <div class="divider"></div>
+
+      <div class="scroll-area">
+        <!-- Your rank -->
+        <div class="your-rank-block">
+          <p class="t-label" style="color: var(--accent); font-weight:700; font-size:13px;">Your rank: #14</p>
+          <p class="t-micro" style="margin-top: 3px; color: var(--accent);">724 pts &nbsp;·&nbsp; Top 2%</p>
+        </div>
+
+        <!-- Top 3 -->
+        <div class="section-header">Top Rankings</div>
+
+        <div class="lb-row">
+          <div class="lb-rank">1</div>
+          <div class="lb-name">Alex K.</div>
+          <div class="lb-pts">1,204 pts</div>
+        </div>
+        <div class="lb-row">
+          <div class="lb-rank">2</div>
+          <div class="lb-name">Sam T.</div>
+          <div class="lb-pts">1,180 pts</div>
+        </div>
+        <div class="lb-row">
+          <div class="lb-rank">3</div>
+          <div class="lb-name">Priya M.</div>
+          <div class="lb-pts">1,156 pts</div>
+        </div>
+        <div class="lb-row">
+          <div class="lb-rank">4</div>
+          <div class="lb-name">David L.</div>
+          <div class="lb-pts">1,042 pts</div>
+        </div>
+        <div class="lb-row">
+          <div class="lb-rank">5</div>
+          <div class="lb-name">Mei C.</div>
+          <div class="lb-pts">998 pts</div>
+        </div>
+
+        <!-- Gap indicator -->
+        <div class="lb-gap"></div>
+        <p class="t-micro" style="text-align:center; margin: 4px 0 8px; color: var(--text-3);">· · ·</p>
+        <div class="lb-gap" style="margin-bottom: 6px;"></div>
+
+        <!-- Around user -->
+        <div class="lb-row">
+          <div class="lb-rank">13</div>
+          <div class="lb-name">Fatima R.</div>
+          <div class="lb-pts">726 pts</div>
+        </div>
+        <div class="lb-row you">
+          <div class="lb-rank">14</div>
+          <div class="lb-name">You</div>
+          <div class="lb-pts">724 pts</div>
+        </div>
+        <div class="lb-row">
+          <div class="lb-rank">15</div>
+          <div class="lb-name">James R.</div>
+          <div class="lb-pts">718 pts</div>
+        </div>
+        <div class="lb-row">
+          <div class="lb-rank">16</div>
+          <div class="lb-name">Nadia S.</div>
+          <div class="lb-pts">701 pts</div>
+        </div>
+
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <span class="t-micro">Today</span>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+          <span class="t-micro">Leaderboard</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <span class="t-micro">Stats</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="t-micro">Saved</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <span class="t-micro">You</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 7 — Saved
+     ════════════════════════════════════ -->
+<div>
+  <div class="screen-label">7 — Saved</div>
+  <div class="phone">
+    <div class="screen">
+      <div class="screen-header" style="padding-bottom: 8px;">
+        <p class="t-display">Saved</p>
+        <p class="t-label t-muted" style="margin-top: 4px;">4 items</p>
+      </div>
+      <div class="divider"></div>
+
+      <div class="scroll-area">
+        <div class="card" style="padding-right: 12px;">
+          <div class="card-meta">
+            <span class="t-micro">Core AI &nbsp;·&nbsp; Apr 3</span>
+            <span class="remove-btn" title="Remove bookmark">&#10005;</span>
+          </div>
+          <div class="card-title">GPT-5 Released with Extended Context Window</div>
+          <div class="card-footer" style="margin-top: 8px;">
+            <span class="t-micro">Hacker News</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding-right: 12px;">
+          <div class="card-meta">
+            <span class="t-micro">Research &nbsp;·&nbsp; Apr 2</span>
+            <span class="remove-btn" title="Remove bookmark">&#10005;</span>
+          </div>
+          <div class="card-title">Stanford's STORM-bench: Multi-Step Reasoning Evaluation</div>
+          <div class="card-footer" style="margin-top: 8px;">
+            <span class="t-micro">ArXiv</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding-right: 12px;">
+          <div class="card-meta">
+            <span class="t-micro">Core AI &nbsp;·&nbsp; Apr 1</span>
+            <span class="remove-btn" title="Remove bookmark">&#10005;</span>
+          </div>
+          <div class="card-title">AlphaFold 3 Now Predicts RNA and DNA Structures</div>
+          <div class="card-footer" style="margin-top: 8px;">
+            <span class="t-micro">MIT Technology Review</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding-right: 12px;">
+          <div class="card-meta">
+            <span class="t-micro">Business &nbsp;·&nbsp; Mar 31</span>
+            <span class="remove-btn" title="Remove bookmark">&#10005;</span>
+          </div>
+          <div class="card-title">Notion AI Cross-Workspace Synthesis for Enterprise</div>
+          <div class="card-footer" style="margin-top: 8px;">
+            <span class="t-micro">TechCrunch</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <span class="t-micro">Today</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+          <span class="t-micro">Leaderboard</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <span class="t-micro">Stats</span>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="t-micro">Saved</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <span class="t-micro">You</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 8 — Profile / You
+     ════════════════════════════════════ -->
+<div>
+  <div class="screen-label">8 — You (Profile)</div>
+  <div class="phone">
+    <div class="screen">
+      <div class="screen-header" style="padding-bottom: 12px;">
+        <p class="t-display">You</p>
+        <p class="t-label t-muted" style="margin-top: 4px;">Amitm &nbsp;·&nbsp; Expert level</p>
+      </div>
+      <div class="divider"></div>
+
+      <div class="scroll-area">
+
+        <div class="section-header">Interests</div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px;">
+          <p class="t-body" style="margin-bottom: 8px;">Core AI, Research, Business</p>
+          <a class="t-label t-accent" href="#" style="text-decoration:none; font-weight:600;">Edit interests</a>
+        </div>
+
+        <div class="section-header">Expertise Level</div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px;">
+          <p class="t-body" style="margin-bottom: 8px;">Expert &mdash; full technical detail</p>
+          <a class="t-label t-accent" href="#" style="text-decoration:none; font-weight:600;">Change level</a>
+        </div>
+
+        <div class="section-header">Notifications</div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0 16px;">
+          <div class="toggle-row">
+            <span class="t-body">Daily brief at 8:00 AM</span>
+            <div class="toggle"></div>
+          </div>
+          <div class="toggle-row" style="border-bottom:none;">
+            <span class="t-body">Weekly summary</span>
+            <div class="toggle off"></div>
+          </div>
+        </div>
+
+        <div class="section-header">App</div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0 16px;">
+          <div class="toggle-row">
+            <span class="t-body">Dark mode</span>
+            <div class="toggle off"></div>
+          </div>
+          <div class="toggle-row" style="border-bottom:none;">
+            <span class="t-body" style="color: var(--destructive);">Clear reading history</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke="var(--text-3)"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+
+        <p class="t-micro" style="text-align:center; margin-top: 28px;">AI Catch-Up · v2.0 prototype</p>
+
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <span class="t-micro">Today</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+          <span class="t-micro">Leaderboard</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <span class="t-micro">Stats</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="t-micro">Saved</span>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <span class="t-micro">You</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

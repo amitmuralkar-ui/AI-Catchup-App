@@ -1,0 +1,9 @@
+.claude/
+.github/bmad/
+node_modules/
+ai-catchup-app/node_modules/
+.next/
+ai-catchup-app/.next/
+
+# Explicit oversized binary blocked by GitHub
+ai-catchup-app/node_modules/@next/swc-win32-x64-msvc/next-swc.win32-x64-msvc.node

@@ -1,0 +1,150 @@
+# generated: 2026-04-04
+# last_updated: 2026-04-04
+# project: AI Catch-Up App
+# project_key: AICU
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Story Status:
+#   - backlog: Story only exists in the plan
+#   - ready-for-dev: Story file created and ready for implementation
+#   - in-progress: Developer actively working on implementation
+#   - done: Ready for code done
+#   - done: Story completed and doneed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Bob (Scrum Master) owns this file — update after every story state change
+# - Dev updates to 'in-progress' when starting, 'done' when done coding
+# - Code done updates to 'done' when approved
+# - Bob runs sprint retrospective at epic completion
+
+generated: 2026-04-04
+last_updated: 2026-04-04
+project: AI Catch-Up App
+project_key: AICU
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+
+  # ─────────────────────────────────────────────
+  # SPRINT 1 — Foundation & Frontend (COMPLETE)
+  # ─────────────────────────────────────────────
+  epic-sprint-1: done
+
+  s1-1-project-setup-nextjs-tailwind-zustand: done
+  s1-2-onboarding-screen: done
+  s1-3-home-screen-feed: done
+  s1-4-category-tabs: done
+  s1-5-article-card-component: done
+  s1-6-detail-screen-article-reader: done
+  s1-7-zustand-store-content-state: done
+
+  epic-sprint-1-retrospective: optional
+
+  # ─────────────────────────────────────────────
+  # SPRINT 2 — Gamification & Fitness (COMPLETE)
+  # ─────────────────────────────────────────────
+  epic-sprint-2: done
+
+  s2-1-ai-fitness-score-ring: done
+  s2-2-streak-tracking: done
+  s2-3-streak-freeze-mechanic: done
+  s2-4-achievements-badges: done
+  s2-5-fitness-screen: done
+  s2-6-settings-screen-shell: done
+
+  epic-sprint-2-retrospective: optional
+
+  # ─────────────────────────────────────────────
+  # SPRINT 3 — YouTube / Mixed Content (COMPLETE)
+  # ─────────────────────────────────────────────
+  epic-sprint-3: done
+
+  s3-1-content-data-model-extension: done
+  s3-2-video-card-component: done
+  s3-3-youtube-player-detail-screen: done
+  s3-4-video-engagement-tracking: done
+  s3-5-mixed-content-feed: done
+  s3-6-video-mock-data-and-tests: done
+
+  epic-sprint-3-retrospective: optional
+
+  # ─────────────────────────────────────────────
+  # SPRINT 4 — Personalization & Saved Items
+  # ─────────────────────────────────────────────
+  epic-sprint-4: done
+
+  s4-1-onboarding-interest-selection-filters-feed: done
+  s4-2-category-tabs-default-to-user-interests: done
+  s4-3-saved-items-screen: done
+  s4-4-settings-screen-wired-to-state: done
+  s4-5-read-watched-history-in-saved-screen: done
+
+  epic-sprint-4-retrospective: optional
+
+  # ─────────────────────────────────────────────
+  # SPRINT 5 — Content & Polish
+  # ─────────────────────────────────────────────
+  epic-sprint-5: done
+
+  s5-1-expand-mock-data-all-categories: done
+  s5-2-detail-screen-read-time-source-share: done
+  s5-3-expertise-level-onboarding-settings: done
+  s5-4-export-brief-reset-progress: done
+  s5-5-pwa-manifest-service-worker: done
+
+  epic-sprint-5-retrospective: optional
+
+  # ─────────────────────────────────────────────
+  # SPRINT 6 — Complete Gamification Loop
+  # ─────────────────────────────────────────────
+  epic-sprint-6: done
+
+  s6-1-leaderboard-screen: done
+  s6-2-weekly-challenges-panel: done
+  s6-3-skill-decay-alerts: done
+  s6-4-weekly-fitness-graph: done
+  s6-5-nav-leaderboard-tab: done
+
+  epic-sprint-6-retrospective: optional
+
+  # ─────────────────────────────────────────────
+  # SPRINT 7 — Minimalist UX Redesign (V2)
+  # ─────────────────────────────────────────────
+  epic-sprint-7: done
+
+  s7-1-design-tokens-global-styles: done
+  s7-2-onboarding-screen-v2: done
+  s7-3-home-feed-v2-today-screen: done
+  s7-4-article-detail-screen-v2: done
+  s7-5-stats-screen-v2-fitness: done
+  s7-6-leaderboard-screen-v2: done
+  s7-7-saved-you-screens-nav-wiring: done
+
+  epic-sprint-7-retrospective: optional
+
+  # ─────────────────────────────────────────────
+  # SPRINT 8 — Demo Readiness & UAT Prep
+  # ─────────────────────────────────────────────
+  epic-sprint-8: done
+
+  s8-1-mock-data-polish-urls-key-takeaways: done
+  s8-2-dark-mode-full-wiring: done
+  s8-3-onboarding-re-entry-interest-editing: done
+  s8-4-store-stability-deferred-fixes: done
+  s8-5-demo-clean-slate-experience: done
+
+  epic-sprint-8-retrospective: optional

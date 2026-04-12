@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Catch-Up - UX Prototype</title>
+    <style>
+        /* Enhanced Design Tokens - More Viral & Attractive */
+        :root {
+            /* Modern Color Palette with Gradients */
+            --color-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --color-primary-solid: #667eea;
+            --color-primary-dark: #5a67d8;
+            --color-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --color-success-solid: #4facfe;
+            --color-warning: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --color-warning-solid: #fa709a;
+            --color-error: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            --color-error-solid: #ff6b6b;
+
+            /* Vibrant Accent Colors */
+            --color-accent-1: #ff6b9d;
+            --color-accent-2: #c44569;
+            --color-accent-3: #f8b500;
+            --color-accent-4: #4ecdc4;
+
+            /* Enhanced Neutral Colors */
+            --color-gray-50: #f8fafc;
+            --color-gray-100: #f1f5f9;
+            --color-gray-200: #e2e8f0;
+            --color-gray-300: #cbd5e1;
+            --color-gray-400: #94a3b8;
+            --color-gray-600: #475569;
+            --color-gray-900: #0f172a;
+            --color-white: #ffffff;
+
+            /* Glassmorphism Colors */
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+
+            /* Enhanced Spacing */
+            --spacing-xs: 6px;
+            --spacing-sm: 12px;
+            --spacing-md: 20px;
+            --spacing-lg: 32px;
+            --spacing-xl: 48px;
+            --spacing-2xl: 64px;
+
+            /* Modern Typography */
+            --font-size-h1: 40px;
+            --font-size-h2: 28px;
+            --font-size-h3: 22px;
+            --font-size-body-lg: 18px;
+            --font-size-body-md: 16px;
+            --font-size-body-sm: 14px;
+            --font-size-caption: 12px;
+
+            /* Enhanced Line Heights */
+            --line-height-tight: 1.1;
+            --line-height-normal: 1.4;
+            --line-height-relaxed: 1.6;
+
+            /* Modern Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.2);
+
+            /* Glow Effects */
+            --glow-primary: 0 0 20px rgba(102, 126, 234, 0.4);
+            --glow-success: 0 0 20px rgba(79, 172, 254, 0.4);
+            --glow-warning: 0 0 20px rgba(250, 112, 154, 0.4);
+
+            /* Enhanced Transitions */
+            --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Enhanced Base Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: var(--color-gray-900);
+            line-height: var(--line-height-normal);
+            font-size: var(--font-size-body-md);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Enhanced Container */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--glass-shadow);
+            min-height: 100vh;
+            position: relative;
+            border-radius: 0;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #fa709a, #fee140);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Enhanced Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-lg);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .header h1 {
+            font-size: var(--font-size-h2);
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--color-gray-200);
+        }
+
+        .header h1 {
+            font-size: var(--font-size-h2);
+            font-weight: 600;
+        }
+
+        .onboarding-intro {
+            background: rgba(15, 23, 42, 0.32);
+            border-radius: 16px;
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: 0 12px 28px rgba(12, 21, 48, 0.25);
+        }
+
+        .onboarding-intro h1 {
+            color: #ffffff;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+            background: none;
+            -webkit-background-clip: initial;
+            -webkit-text-fill-color: initial;
+            margin: 0 0 var(--spacing-md);
+        }
+
+        .onboarding-intro p {
+            color: rgba(255, 255, 255, 0.95);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Force high-contrast text in screens */
+        .screen * {
+            color: #0f172a !important;
+        }
+
+        .screen .badge, .screen .badge span {
+            color: #ffffff !important;
+        }
+
+        .screen .nav-tab:not(.active) {
+            color: #6b7280 !important;
+        }
+
+        .screen .nav-tab.active {
+            color: #ffffff !important;
+        }
+
+        .screen .fitness-label,
+        .screen .streak-icon,
+        .screen .streak-text,
+        .screen .fitness-score p {
+            color: #0f172a !important;
+        }
+
+        .screen .header span,
+        .screen .header .action-btn {
+            color: #0f172a !important;
+        }
+
+        /* Enhanced Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: var(--spacing-xs);
+            margin: var(--spacing-lg);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .nav-tabs::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: var(--spacing-md) var(--spacing-sm);
+            text-align: center;
+            border-radius: 12px;
+            font-size: var(--font-size-body-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            background: transparent;
+            border: none;
+            position: relative;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            backdrop-filter: blur(10px);
+            color: var(--color-white);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .nav-tab:not(.active):hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            transform: translateY(-1px);
+        }
+
+        /* Enhanced Cards */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: 20px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-normal);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #fa709a);
+            opacity: 0;
+            transition: var(--transition-normal);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* Enhanced Badges */
+        .badge {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 20px;
+            font-size: var(--font-size-caption);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            border-radius: inherit;
+        }
+
+        .badge-models {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: var(--color-white);
+        }
+
+        .badge-use-cases {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: var(--color-white);
+        }
+
+        .badge-releases {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: var(--color-gray-900);
+        }
+
+        .badge span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .badge {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 12px;
+            font-size: var(--font-size-body-sm);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .badge-models {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .badge-use-cases {
+            background: var(--color-success);
+            color: var(--color-white);
+        }
+
+        .badge-releases {
+            background: var(--color-warning);
+            color: var(--color-gray-900);
+        }
+
+        .card-title {
+            font-size: var(--font-size-body-lg);
+            font-weight: 600;
+            color: var(--color-primary) !important;
+            margin-bottom: var(--spacing-sm);
+            cursor: pointer;
+        }
+
+        .card-summary {
+            color: var(--color-gray-700) !important;
+            margin-bottom: var(--spacing-md);
+            line-height: var(--line-height-normal);
+        }
+
+        .card, .card * {
+            color: #0f172a !important;
+        }
+
+        .card-actions .engagement {
+            color: #475569 !important;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: var(--font-size-body-lg);
+            cursor: pointer;
+            padding: var(--spacing-xs);
+            border-radius: 4px;
+            transition: var(--transition-fast);
+        }
+
+        .action-btn:hover {
+            background: var(--color-gray-100);
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: var(--font-size-body-lg);
+            cursor: pointer;
+            padding: var(--spacing-xs);
+            border-radius: 4px;
+            transition: var(--transition-fast);
+        }
+
+        .action-btn:hover {
+            background: var(--color-gray-100);
+        }
+
+        .engagement {
+            color: var(--color-gray-400);
+            font-size: var(--font-size-body-sm);
+        }
+
+        /* Enhanced Fitness Score */
+        .fitness-score {
+            text-align: center;
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fitness-score::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        .fitness-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #667eea 0%, #764ba2 25%, #fa709a 50%, #fee140 75%, #4ecdc4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-lg);
+            position: relative;
+            box-shadow: var(--glow-primary);
+            animation: rotate 20s linear infinite;
+            transition: var(--transition-normal);
+        }
+
+        .fitness-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(102, 126, 234, 0.6);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .fitness-circle::before {
+            content: '';
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .fitness-circle::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .fitness-number {
+            position: relative;
+            font-size: var(--font-size-h1);
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #764ba2, #fa709a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.2); }
+        }
+
+        .fitness-label {
+            font-size: var(--font-size-body-md);
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: var(--spacing-sm);
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .streak {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .streak-icon {
+            font-size: var(--font-size-h2);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+
+        .streak-text {
+            font-weight: 700;
+            color: var(--color-white);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Enhanced Buttons */
+        .btn {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: 16px;
+            font-size: var(--font-size-body-md);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            min-height: 48px;
+            position: relative;
+            overflow: hidden;
+            text-transform: none;
+            letter-spacing: 0.5px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--color-white);
+            box-shadow: var(--glow-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-full {
+            width: 100%;
+            margin: var(--spacing-lg) 0;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-size: var(--font-size-body-md);
+            font-weight: 500;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-gray-900);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--color-primary);
+            background: rgba(91, 126, 255, 0.05);
+        }
+
+        .checkbox-item.selected {
+            border-color: var(--color-primary);
+            background: rgba(91, 126, 255, 0.1);
+        }
+
+        .checkbox-input {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-gray-400);
+            border-radius: 4px;
+            margin-top: 2px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .checkbox-item.selected .checkbox-input {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .checkbox-item.selected .checkbox-input::after {
+            content: '✓';
+            color: var(--color-white);
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .checkbox-content h3 {
+            font-size: var(--font-size-body-lg);
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .checkbox-content p {
+            color: var(--color-gray-600);
+            font-size: var(--font-size-body-sm);
+        }
+
+        /* Progress Bars */
+        .progress-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .progress-fill {
+            flex: 1;
+            height: 8px;
+            background: var(--color-gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill div {
+            height: 100%;
+            background: var(--color-success);
+            border-radius: 4px;
+            transition: width var(--transition-normal);
+        }
+
+        .progress-value {
+            font-size: var(--font-size-body-sm);
+            font-weight: 600;
+            color: var(--color-gray-900);
+            min-width: 24px;
+        }
+
+        /* Achievement Cards */
+        .achievement {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--color-gray-50);
+            border-radius: 8px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .achievement-icon {
+            font-size: var(--font-size-h3);
+        }
+
+        .achievement-content h4 {
+            font-size: var(--font-size-body-md);
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .achievement-content p {
+            color: var(--color-gray-600);
+            font-size: var(--font-size-body-sm);
+        }
+
+        /* Screen Navigation */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Enhanced Screen Navigation */
+        .screen-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding: var(--spacing-md);
+            display: flex;
+            justify-content: space-around;
+            max-width: 480px;
+            margin: 0 auto;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .screen-nav-btn {
+            background: none;
+            border: none;
+            padding: var(--spacing-sm);
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: var(--font-size-body-lg);
+            transition: var(--transition-fast);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screen-nav-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: inherit;
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .screen-nav-btn:hover::before {
+            opacity: 1;
+        }
+
+        .screen-nav-btn.active {
+            color: var(--color-white);
+            transform: scale(1.1);
+        }
+
+        .screen-nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #fa709a);
+            border-radius: 2px;
+        }
+
+        /* Enhanced Animations */
+        .fade-in {
+            animation: fadeInEnhanced var(--transition-normal);
+        }
+
+        @keyframes fadeInEnhanced {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .slide-in {
+            animation: slideInEnhanced var(--transition-fast);
+        }
+
+        @keyframes slideInEnhanced {
+            from {
+                transform: translateX(30px) scale(0.9);
+                opacity: 0;
+                filter: blur(3px);
+            }
+            to {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        .bounce-in {
+            animation: bounceIn var(--transition-normal);
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Particle effects removed for clarity */
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Hover Effects */
+        .card-title:hover {
+            transform: translateX(4px);
+            transition: var(--transition-fast);
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+            transition: var(--transition-fast);
+        }
+
+        /* Loading States */
+        .loading-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 0;
+            }
+
+            .header {
+                padding: var(--spacing-md);
+            }
+
+            .card {
+                margin: var(--spacing-md);
+                padding: var(--spacing-md);
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-50: #111827;
+                --color-gray-100: #1F2937;
+                --color-gray-200: #374151;
+                --color-gray-400: #9CA3AF;
+                --color-gray-600: #D1D5DB;
+                --color-gray-900: #F9FAFB;
+                --color-white: #1F2937;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Screen Navigation -->
+        <div class="screen-nav">
+            <button class="screen-nav-btn active" data-screen="onboarding">📋</button>
+            <button class="screen-nav-btn" data-screen="home">🏠</button>
+            <button class="screen-nav-btn" data-screen="detail">📄</button>
+            <button class="screen-nav-btn" data-screen="fitness">🎯</button>
+            <button class="screen-nav-btn" data-screen="settings">⚙️</button>
+        </div>
+
+        <!-- Enhanced Onboarding Screen -->
+        <div id="onboarding" class="screen active">
+            <div class="header">
+                <div></div>
+                <span style="color: rgba(255,255,255,0.7); font-size: var(--font-size-body-sm); font-weight: 500;">Step 1 of 3</span>
+            </div>
+
+            <div style="padding: var(--spacing-lg); position: relative;">
+                <div class="onboarding-intro">
+                    <h1 style="font-size: var(--font-size-h1); text-align: center; line-height: var(--line-height-tight);">
+                        What interests you most?
+                    </h1>
+                    <p style="text-align: center; font-size: var(--font-size-body-lg); line-height: var(--line-height-relaxed);">
+                        We'll tailor your brief based on your focus.
+                    </p>
+                </div>
+
+                <div class="checkbox-group">
+                    <div class="checkbox-item selected" data-category="models">
+                        <div class="checkbox-input"></div>
+                        <div class="checkbox-content">
+                            <h3 style="background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">📊 NEW MODELS</h3>
+                            <p>AI architectures, training methods, and technical innovations</p>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-item selected" data-category="use-cases">
+                        <div class="checkbox-input"></div>
+                        <div class="checkbox-content">
+                            <h3 style="background: linear-gradient(135deg, #4facfe, #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">🔧 NEW USE CASES</h3>
+                            <p>Real-world applications and implementations</p>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-item selected" data-category="releases">
+                        <div class="checkbox-input"></div>
+                        <div class="checkbox-content">
+                            <h3 style="background: linear-gradient(135deg, #fa709a, #fee140); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">🚀 NEW RELEASES</h3>
+                            <p>Product launches and major updates</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-full" onclick="nextScreen('home')" style="margin-top: var(--spacing-xl); position: relative; z-index: 10;">
+                    <span>Continue</span>
+                    <span style="font-size: var(--font-size-h3);">✨</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Enhanced Home Screen -->
+        <div id="home" class="screen">
+            <div class="header">
+                <span style="color: rgba(255,255,255,0.8); font-size: var(--font-size-body-md); font-weight: 500;">☀️ Morning</span>
+                <button class="action-btn" style="color: rgba(255,255,255,0.8);">⚙️</button>
+            </div>
+
+            <!-- Enhanced Fitness Score -->
+            <div class="fitness-score">
+                <div class="fitness-circle">
+                    <div class="fitness-number">75</div>
+                </div>
+                <div class="fitness-label">pts</div>
+                <div class="streak">
+                    <span class="streak-icon">🔥</span>
+                    <span class="streak-text">8 day streak</span>
+                </div>
+                <p style="color: rgba(255,255,255,0.9); margin-top: var(--spacing-md); font-size: var(--font-size-body-lg); font-weight: 500;">
+                    You're on fire! Keep going. 🚀
+                </p>
+            </div>
+
+            <!-- Enhanced Category Tabs -->
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-category="models">
+                    📊 Models
+                </button>
+                <button class="nav-tab" data-category="use-cases">
+                    🔧 Use Cases
+                </button>
+                <button class="nav-tab" data-category="releases">
+                    🚀 Releases
+                </button>
+            </div>
+
+            <!-- Enhanced Content Cards -->
+            <div id="content-models" class="content-section active">
+                <div class="card fade-in" style="animation-delay: 0.1s;">
+                    <div class="card-header">
+                        <span class="badge badge-models"><span>HN</span></span>
+                        <span style="color: rgba(255,255,255,0.7); font-size: var(--font-size-body-sm); font-weight: 500;">2 hrs ago</span>
+                    </div>
+                    <h3 class="card-title" onclick="showDetail()" style="color: rgba(255,255,255,0.95);">
+                        "Grok-2 released: Multimodal AI with improved reasoning" ⚡
+                    </h3>
+                    <p class="card-summary" style="color: rgba(255,255,255,0.8);">
+                        Multimodal AI model with improved reasoning capabilities and enhanced performance across multiple benchmarks...
+                    </p>
+                    <div class="card-actions">
+                        <div class="action-buttons">
+                            <button class="action-btn" style="color: rgba(255,255,255,0.8);">🔖</button>
+                            <button class="action-btn" style="color: rgba(255,255,255,0.8);">👁️</button>
+                            <button class="action-btn" onclick="showDetail()" style="color: rgba(255,255,255,0.8);">→</button>
+                        </div>
+                        <span class="engagement" style="color: rgba(255,255,255,0.6);">243 views</span>
+                    </div>
+                </div>
+
+                <div class="card fade-in" style="animation-delay: 0.2s;">
+                    <div class="card-header">
+                        <span class="badge badge-models"><span>ArXiv</span></span>
+                        <span style="color: rgba(255,255,255,0.7); font-size: var(--font-size-body-sm); font-weight: 500;">4 hrs ago</span>
+                    </div>
+                    <h3 class="card-title" onclick="showDetail()" style="color: rgba(255,255,255,0.95);">
+                        "Vision Transformer improvements for medical imaging" 🏥
+                    </h3>
+                    <p class="card-summary" style="color: rgba(255,255,255,0.8);">
+                        Novel approach to vision transformers that improves accuracy in medical imaging applications...
+                    </p>
+                    <div class="card-actions">
+                        <div class="action-buttons">
+                            <button class="action-btn" style="color: rgba(255,255,255,0.8);">🔖</button>
+                            <button class="action-btn" style="color: rgba(255,255,255,0.8);">👁️</button>
+                            <button class="action-btn" onclick="showDetail()" style="color: rgba(255,255,255,0.8);">→</button>
+                        </div>
+                        <span class="engagement" style="color: rgba(255,255,255,0.6);">156 views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-use-cases" class="content-section">
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <span class="badge badge-use-cases"><span>TechCrunch</span></span>
+                        <span style="color: rgba(255,255,255,0.7); font-size: var(--font-size-body-sm); font-weight: 500;">1 hr ago</span>
+                    </div>
+                    <h3 class="card-title" onclick="showDetail()" style="color: rgba(255,255,255,0.95);">
+                        "How AI is revolutionizing supply chain optimization" 📦
+                    </h3>
+                    <p class="card-summary" style="color: rgba(255,255,255,0.8);">
+                        Real-world implementation of reinforcement learning for warehouse management and logistics...
+                    </p>
+                    <div class="card-actions">
+                        <div class="action-buttons">
+                            <button class="action-btn" style="color: rgba(255,255,255,0.8);">🔖</button>
+                            <button class="action-btn" style="color: rgba(255,255,255,0.8);">👁️</button>
+                            <button class="action-btn" onclick="showDetail()" style="color: rgba(255,255,255,0.8);">→</button>
+                        </div>
+                        <span class="engagement" style="color: rgba(255,255,255,0.6);">89 views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-releases" class="content-section">
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <span class="badge badge-releases"><span>MIT</span></span>
+                        <span style="color: rgba(255,255,255,0.7); font-size: var(--font-size-body-sm); font-weight: 500;">3 hrs ago</span>
+                    </div>
+                    <h3 class="card-title" onclick="showDetail()" style="color: rgba(255,255,255,0.95);">
+                        "OpenAI releases GPT-4 Turbo with enhanced capabilities" 🎯
+                    </h3>
+                    <p class="card-summary" style="color: rgba(255,255,255,0.8);">
+                        Major update to GPT-4 with improved speed, accuracy, and new features for enterprise customers...
+                    </p>
+                    <div class="card-actions">
+                        <div class="action-buttons">
+                            <button class="action-btn" style="color: rgba(255,255,255,0.8);">🔖</button>
+                            <button class="action-btn" style="color: rgba(255,255,255,0.8);">👁️</button>
+                            <button class="action-btn" onclick="showDetail()" style="color: rgba(255,255,255,0.8);">→</button>
+                        </div>
+                        <span class="engagement" style="color: rgba(255,255,255,0.6);">412 views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: var(--spacing-lg); text-align: center;">
+                <button class="btn btn-secondary" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.9);">
+                    See all 12 items in category ✨
+                </button>
+            </div>
+        </div>
+
+        <!-- Detail Screen -->
+        <div id="detail" class="screen">
+            <div class="header">
+                <button class="action-btn" onclick="showScreen('home')">←</button>
+                <button class="action-btn">⋯</button>
+            </div>
+
+            <div style="padding: var(--spacing-lg);">
+                <div style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-md);">
+                    <span class="badge badge-models">HN</span>
+                    <span style="color: var(--color-gray-400); font-size: var(--font-size-body-sm);">Published 2 hrs ago</span>
+                </div>
+
+                <h1 style="font-size: var(--font-size-h2); margin-bottom: var(--spacing-lg); line-height: var(--line-height-tight);">
+                    Introducing Grok-2: Open-Source Multimodal AI with Advanced Reasoning Capabilities
+                </h1>
+
+                <div style="background: var(--color-gray-100); padding: var(--spacing-md); border-radius: 8px; margin-bottom: var(--spacing-lg);">
+                    <div style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm);">
+                        <span>📊</span>
+                        <span style="font-weight: 600;">Category: NEW MODELS</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                        <span>👨‍💼</span>
+                        <span>For: Researchers & Engineers</span>
+                    </div>
+                </div>
+
+                <div style="border-top: 1px solid var(--color-gray-200); border-bottom: 1px solid var(--color-gray-200); padding: var(--spacing-lg) 0; margin-bottom: var(--spacing-lg);">
+                    <h2 style="font-size: var(--font-size-h3); margin-bottom: var(--spacing-md);">AI SUMMARY</h2>
+                    <div style="color: var(--color-gray-600); line-height: var(--line-height-normal);">
+                        <p style="margin-bottom: var(--spacing-md);">
+                            Grok-2 introduces multimodal capabilities with reasoning over images and text. The architecture uses mixture-of-experts with 314B parameters, achieving state-of-the-art performance that exceeds GPT-4V on key benchmarks.
+                        </p>
+                        <p style="margin-bottom: var(--spacing-md);">
+                            Key innovations include improved context understanding, better handling of ambiguous queries, and enhanced mathematical reasoning capabilities. The model demonstrates significant improvements in areas like code generation and scientific reasoning.
+                        </p>
+                        <p>
+                            Implications: Opens the door for open-weight multimodal models and reduces dependency on proprietary APIs. This development could accelerate AI research and make advanced AI capabilities more accessible to smaller organizations and individual researchers.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                    <button class="btn btn-primary" style="flex: 1;">
+                        📖 Read Full Article
+                    </button>
+                </div>
+
+                <div style="display: flex; justify-content: space-around; padding: var(--spacing-lg) 0;">
+                    <button class="action-btn" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-xs);">
+                        <span style="font-size: var(--font-size-h3);">🔖</span>
+                        <span style="font-size: var(--font-size-body-sm);">Bookmark</span>
+                    </button>
+                    <button class="action-btn" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-xs);">
+                        <span style="font-size: var(--font-size-h3);">📤</span>
+                        <span style="font-size: var(--font-size-body-sm);">Share</span>
+                    </button>
+                    <button class="action-btn" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-xs);">
+                        <span style="font-size: var(--font-size-h3);">⋯</span>
+                        <span style="font-size: var(--font-size-body-sm);">More</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fitness Screen -->
+        <div id="fitness" class="screen">
+            <div class="header">
+                <button class="action-btn" onclick="showScreen('home')">←</button>
+                <h1 style="font-size: var(--font-size-h2);">Your AI Fitness</h1>
+            </div>
+
+            <div class="fitness-score">
+                <div class="fitness-circle">
+                    <div class="fitness-number">75</div>
+                </div>
+                <div class="fitness-label">pts</div>
+                <p style="color: var(--color-gray-600); margin-top: var(--spacing-md);">
+                    Great progress this week! 📈
+                </p>
+            </div>
+
+            <div class="card">
+                <h2 style="font-size: var(--font-size-h3); margin-bottom: var(--spacing-lg);">BREAKDOWN</h2>
+
+                <div class="progress-bar">
+                    <span>Engagement Depth</span>
+                    <div class="progress-fill"><div style="width: 80%;"></div></div>
+                    <span class="progress-value">18</span>
+                </div>
+
+                <div class="progress-bar">
+                    <span>Diversified Learning</span>
+                    <div class="progress-fill"><div style="width: 60%;"></div></div>
+                    <span class="progress-value">15</span>
+                </div>
+
+                <div class="progress-bar">
+                    <span>Category Coverage</span>
+                    <div class="progress-fill"><div style="width: 48%;"></div></div>
+                    <span class="progress-value">12</span>
+                </div>
+
+                <div class="progress-bar">
+                    <span>Topic Exploration</span>
+                    <div class="progress-fill"><div style="width: 80%;"></div></div>
+                    <span class="progress-value">18</span>
+                </div>
+
+                <div class="progress-bar">
+                    <span>Consistency Bonus</span>
+                    <div class="progress-fill"><div style="width: 100%;"></div></div>
+                    <span class="progress-value">12</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="font-size: var(--font-size-h3); margin-bottom: var(--spacing-lg);">ACHIEVEMENTS</h2>
+
+                <div class="achievement">
+                    <span class="achievement-icon">🔥</span>
+                    <div class="achievement-content">
+                        <h4>8-Day Streak</h4>
+                        <p>Keep reading daily for 14+ days</p>
+                    </div>
+                </div>
+
+                <div class="achievement">
+                    <span class="achievement-icon">🎓</span>
+                    <div class="achievement-content">
+                        <h4>Polymath</h4>
+                        <p>Explore 5+ topics in a week</p>
+                    </div>
+                </div>
+
+                <div class="achievement">
+                    <span class="achievement-icon">🌍</span>
+                    <div class="achievement-content">
+                        <h4>Balanced Learner</h4>
+                        <p>Read from all 3 categories</p>
+                        <p style="color: var(--color-gray-400); font-size: var(--font-size-body-sm);">Unlocked on day 5</p>
+                    </div>
+                </div>
+
+                <div class="achievement" style="opacity: 0.5;">
+                    <span class="achievement-icon">🚀</span>
+                    <div class="achievement-content">
+                        <h4>Trend Setter</h4>
+                        <p>Save 50+ trending items</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings" class="screen">
+            <div class="header">
+                <button class="action-btn" onclick="showScreen('home')">←</button>
+                <h1 style="font-size: var(--font-size-h2);">Settings</h1>
+            </div>
+
+            <div style="padding: var(--spacing-lg);">
+                <div class="form-group">
+                    <h2 style="font-size: var(--font-size-h3); margin-bottom: var(--spacing-lg);">Profile</h2>
+
+                    <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--color-gray-200); display: flex; align-items: center; justify-content: center; font-size: var(--font-size-h2);">
+                            👤
+                        </div>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: var(--spacing-xs);">Sarah Chen</div>
+                            <div style="color: var(--color-gray-600); font-size: var(--font-size-body-sm);">sarah@research.ai</div>
+                        </div>
+                        <button class="action-btn" style="margin-left: auto;">✎</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h2 style="font-size: var(--font-size-h3); margin-bottom: var(--spacing-lg);">Preferences</h2>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-md);">
+                            <span style="font-weight: 500;">My Interests</span>
+                            <button class="btn btn-secondary" style="padding: var(--spacing-sm) var(--spacing-md); font-size: var(--font-size-body-sm);">Edit</button>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-sm);">
+                            <span class="badge badge-models">✓ NEW MODELS</span>
+                            <span class="badge badge-use-cases">✓ NEW USE CASES</span>
+                            <span class="badge badge-releases">✓ NEW RELEASES</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-md);">
+                            <span style="font-weight: 500;">Topics (3 selected)</span>
+                            <button class="btn btn-secondary" style="padding: var(--spacing-sm) var(--spacing-md); font-size: var(--font-size-body-sm);">Add more</button>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-sm);">
+                            <span style="background: var(--color-gray-100); padding: var(--spacing-xs) var(--spacing-sm); border-radius: 12px; font-size: var(--font-size-body-sm);">✓ Large Language Models</span>
+                            <span style="background: var(--color-gray-100); padding: var(--spacing-xs) var(--spacing-sm); border-radius: 12px; font-size: var(--font-size-body-sm);">✓ Vision Models</span>
+                            <span style="background: var(--color-gray-100); padding: var(--spacing-xs) var(--spacing-sm); border-radius: 12px; font-size: var(--font-size-body-sm);">✓ Reinforcement Learning</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <label class="form-label">Expertise Level</label>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            <span style="background: var(--color-primary); color: var(--color-white); padding: var(--spacing-sm) var(--spacing-md); border-radius: 20px; font-size: var(--font-size-body-sm); font-weight: 500;">Researcher</span>
+                            <span style="background: var(--color-gray-100); padding: var(--spacing-sm) var(--spacing-md); border-radius: 20px; font-size: var(--font-size-body-sm);">Advanced</span>
+                            <span style="background: var(--color-gray-100); padding: var(--spacing-sm) var(--spacing-md); border-radius: 20px; font-size: var(--font-size-body-sm);">Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h2 style="font-size: var(--font-size-h3); margin-bottom: var(--spacing-lg);">Notifications</h2>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-sm);">
+                            <span>Email Brief</span>
+                            <button class="btn btn-secondary" style="padding: var(--spacing-sm) var(--spacing-md); font-size: var(--font-size-body-sm);">Change</button>
+                        </div>
+                        <div style="color: var(--color-gray-600); font-size: var(--font-size-body-sm);">
+                            Time: 6:00 AM • Frequency: Daily • Categories: All
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Push Notifications</span>
+                        <div style="width: 44px; height: 24px; background: var(--color-primary); border-radius: 12px; position: relative; cursor: pointer;">
+                            <div style="width: 20px; height: 20px; background: var(--color-white); border-radius: 50%; position: absolute; right: 2px; top: 2px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-full" style="margin-top: var(--spacing-2xl);">
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Screen Navigation
+        function showScreen(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+
+            // Show target screen
+            document.getElementById(screenId).classList.add('active');
+
+            // Update nav buttons
+            document.querySelectorAll('.screen-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.screen === screenId) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Tab Navigation
+        function switchTab(category) {
+            // Update tab buttons
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+
+            // Update content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`content-${category}`).classList.add('active');
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Screen navigation
+            document.querySelectorAll('.screen-nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    showScreen(btn.dataset.screen);
+                });
+            });
+
+            // Tab navigation
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    switchTab(tab.dataset.category);
+                });
+            });
+
+            // Checkbox selection
+            document.querySelectorAll('.checkbox-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    item.classList.toggle('selected');
+                });
+            });
+        });
+
+        // Helper functions
+        function nextScreen(screenId) {
+            showScreen(screenId);
+        }
+
+        function showDetail() {
+            showScreen('detail');
+        }
+
+        // Add some interactive effects
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('card-title')) {
+                e.target.closest('.card').style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    e.target.closest('.card').style.transform = 'scale(1)';
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>
